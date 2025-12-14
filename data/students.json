@@ -1,0 +1,429 @@
+[
+  {
+    "key": "samuel jared m. alvarez|108636130356",
+    "name": "Samuel Jared M. Alvarez",
+    "grade": "12-Babbage",
+    "gender": "Male",
+    "lrn": "108636130356",
+    "parent": "09887654567",
+    "guardian": "Al Bryan C. Alvarez",
+    "address": "Masalukot I, Candelaria, Quezon",
+    "adviser": "Sir Vicente F. Porto",
+    "anecdotal": {
+      "paper_sy": "2025-2026",
+      "paper_date": "09/08/25",
+      "paper_time": "10:22AM",
+      "paper_location": "TWA-SHS",
+      "paper_minor": true,
+      "paper_major": false,
+      "paper_serious": false,
+      "paper_violation": "Disrupting classes or making excessive noise within the school premises",
+      "paper_details": "This student create so much excessive noises to the point that the other student gets distracted with his actions.",
+      "paper_action": "Oral reprimand with the Class Adviser",
+      "paper_recommend": "Parent Conference"
+    },
+    "counts": {
+      "minor": 2,
+      "major": 0,
+      "serious": 0
+    },
+    "offenses": {
+      "minor": [
+        {
+          "date": "12/10/25",
+          "violation": "Non-wearing a prescribed uniform",
+          "details": "This student wore freestyle because he told us that his uniform is still wet.",
+          "action": "Personal Talk with Prefect of Discipline",
+          "recommendation": "Parent conference"
+        },
+        {
+          "date": "09/08/25",
+          "violation": "Disrupting classes or making excessive noise within the school premises",
+          "details": "This student create so much excessive noises to the point that the other student gets distracted with his actions.",
+          "action": "Oral reprimand with the Class Adviser",
+          "recommendation": "Parent Conference"
+        }
+      ],
+      "major": [],
+      "serious": []
+    }
+  },
+  {
+    "key": "john carlo p. bacsa|108637130142",
+    "name": "John Carlo P. Bacsa",
+    "grade": "12-Babbage",
+    "gender": "Male",
+    "lrn": "108637130142",
+    "parent": "09456721232",
+    "guardian": "Rolando M. Bacsa",
+    "address": "Masin Norte, Candelaria, Quezon",
+    "adviser": "Sir Vicente F. Porto",
+    "anecdotal": {
+      "paper_sy": "2025-2026",
+      "paper_date": "09/14/25",
+      "paper_time": "8:34 AM",
+      "paper_location": "TWA-SHS",
+      "paper_minor": true,
+      "paper_major": false,
+      "paper_serious": false,
+      "paper_violation": "Unauthorized use of mobile phones during class hours",
+      "paper_details": "This student used mobile phone during class hour at exact 8:34 AM for a reason \"I got bored of her teachings so I used my phone to entertain myself rather than being noisy.\"",
+      "paper_action": "Personal talk",
+      "paper_recommend": "Bring the parents to the school in order to return the student's phone."
+    },
+    "counts": {
+      "minor": 1,
+      "major": 0,
+      "serious": 0
+    },
+    "offenses": {
+      "minor": [
+        {
+          "date": "09/14/25",
+          "violation": "Unauthorized use of mobile phones during class hours",
+          "details": "This student used mobile phone during class hour at exact 8:34 AM for a reason \"I got bored of her teachings so I used my phone to entertain myself rather than being noisy.\"",
+          "action": "Personal talk",
+          "recommendation": "Bring the parents to the school in order to return the student's phone."
+        }
+      ],
+      "major": [],
+      "serious": []
+    }
+  },
+  {
+    "key": "samuel m. basit|108628130055",
+    "name": "Samuel M. Basit",
+    "grade": "12-Babbage",
+    "gender": "Male",
+    "lrn": "108628130055",
+    "parent": "09188856473",
+    "guardian": "Sherwyn A. Basit",
+    "address": "San Andres, Candelaria, Quezon",
+    "adviser": "Sir Vicente F. Porto",
+    "anecdotal": {
+      "paper_sy": "2025-2026",
+      "paper_date": "11/14/25",
+      "paper_time": "3:50 AM",
+      "paper_location": "TWA-SHS",
+      "paper_minor": true,
+      "paper_major": false,
+      "paper_serious": false,
+      "paper_violation": "Negligence in doing homework",
+      "paper_details": "This student have been always irresponsible to the activities that leads his grades in downgrade and it also causes harm on his former groupmates that worked so hard for their grades .",
+      "paper_action": "Oral reprimand with the Class Adviser",
+      "paper_recommend": "Parent conference"
+    },
+    "counts": {
+      "minor": 1,
+      "major": 0,
+      "serious": 0
+    },
+    "offenses": {
+      "minor": [
+        {
+          "date": "11/14/25",
+          "violation": "Negligence in doing homework",
+          "details": "This student have been always irresponsible to the activities that leads his grades in downgrade and it also causes harm on his former groupmates that worked so hard for their grades .",
+          "action": "Oral reprimand with the Class Adviser",
+          "recommendation": "Parent conference"
+        }
+      ],
+      "major": [],
+      "serious": []
+    }
+  },
+  {
+    "key": "keith martin v. bautista|108637130192",
+    "name": "Keith Martin V. Bautista",
+    "grade": "12-Babbage",
+    "gender": "Male",
+    "lrn": "108637130192",
+    "parent": "09875461435",
+    "guardian": "Rafael G. Bautista",
+    "address": "Masin Sur, Candelaria, Quezon",
+    "adviser": "Sir Vicente F. Porto",
+    "anecdotal": {
+      "paper_sy": "2025-2026",
+      "paper_date": "11/25/25",
+      "paper_time": "7:00 AM",
+      "paper_location": "TWA-SHS",
+      "paper_minor": true,
+      "paper_major": false,
+      "paper_serious": false,
+      "paper_violation": "Unexcused absences",
+      "paper_details": "This student sometimes reason for his absent due to his skin. But lately, his numbers of absents went higher and higher without telling the reason.",
+      "paper_action": "Oral reprimand with the Class Adviser",
+      "paper_recommend": "Parent conference"
+    },
+    "counts": {
+      "minor": 1,
+      "major": 0,
+      "serious": 0
+    },
+    "offenses": {
+      "minor": [
+        {
+          "date": "11/25/25",
+          "violation": "Unexcused absences",
+          "details": "This student sometimes reason for his absent due to his skin. But lately, his numbers of absents went higher and higher without telling the reason.",
+          "action": "Oral reprimand with the Class Adviser",
+          "recommendation": "Parent conference"
+        }
+      ],
+      "major": [],
+      "serious": []
+    }
+  },
+  {
+    "key": "justine raver d. briton|108636130357",
+    "name": "Justine Raver D. Briton",
+    "grade": "12-Babbage",
+    "gender": "Male",
+    "lrn": "108636130357",
+    "parent": "09465668790",
+    "guardian": "Jomarie D. Briton",
+    "address": "Masalukot I, Candelaria, Quezon",
+    "adviser": "Sir Vicente F. Porto",
+    "anecdotal": {
+      "paper_sy": "2025-2026",
+      "paper_date": "08/27/25",
+      "paper_time": "7:30 AM",
+      "paper_location": "TWA-SHS",
+      "paper_minor": true,
+      "paper_major": false,
+      "paper_serious": false,
+      "paper_violation": "Tardiness",
+      "paper_details": "This student arrived at exact 7:30 AM but our class hours is 7:00 AM. The reason why he was late is due to traffic.",
+      "paper_action": "Oral reprimand with the Class Adviser",
+      "paper_recommend": "Personal talk with the Prefect of Discipline"
+    },
+    "counts": {
+      "minor": 1,
+      "major": 0,
+      "serious": 0
+    },
+    "offenses": {
+      "minor": [
+        {
+          "date": "08/27/25",
+          "violation": "Tardiness",
+          "details": "This student arrived at exact 7:30 AM but our class hours is 7:00 AM. The reason why he was late is due to traffic.",
+          "action": "Oral reprimand with the Class Adviser",
+          "recommendation": "Personal talk with the Prefect of Discipline"
+        }
+      ],
+      "major": [],
+      "serious": []
+    }
+  },
+  {
+    "key": "axel wayne d. bungay|108637130251",
+    "name": "Axel Wayne D. Bungay",
+    "grade": "12-Babbage",
+    "gender": "Male",
+    "lrn": "108637130251",
+    "parent": "09748567745",
+    "guardian": "Welma D. Bungay",
+    "address": "Pahinga Norte, Candelaria, Quezon",
+    "adviser": "Sir Vicente F. Porto",
+    "anecdotal": {
+      "paper_sy": "2025-2026",
+      "paper_date": "10/16/25",
+      "paper_time": "12:32 PM",
+      "paper_location": "TWA-SHS",
+      "paper_minor": false,
+      "paper_major": true,
+      "paper_serious": false,
+      "paper_violation": "Gambling",
+      "paper_details": "They made a bet in Mobile Legends for entertainment.",
+      "paper_action": "Counseled\nSuspended for two(2) days.",
+      "paper_recommend": "Parent Conference"
+    },
+    "counts": {
+      "minor": 0,
+      "major": 1,
+      "serious": 0
+    },
+    "offenses": {
+      "minor": [],
+      "major": [
+        {
+          "date": "10/16/25",
+          "violation": "Gambling",
+          "details": "They made a bet in Mobile Legends for entertainment.",
+          "action": "Counseled\nSuspended for two(2) days.",
+          "recommendation": "Parent Conference"
+        }
+      ],
+      "serious": []
+    }
+  },
+  {
+    "key": "brent lenard q. capina|108636130374",
+    "name": "Brent Lenard Q. Capina",
+    "grade": "12-Babbage",
+    "gender": "Male",
+    "lrn": "108636130374",
+    "parent": "09129262388",
+    "guardian": "Jessica D. Capina",
+    "address": "Masin Norte, Candelaria, Quezon",
+    "adviser": "Sir Vicente F. Porto",
+    "anecdotal": {
+      "paper_sy": "2025-2026",
+      "paper_date": "09/14/25",
+      "paper_time": "2:38 PM",
+      "paper_location": "TWA-SHS",
+      "paper_minor": true,
+      "paper_major": false,
+      "paper_serious": false,
+      "paper_violation": "Non-wearing of ID",
+      "paper_details": "This student didn't wore ID lately due to \"I forgot my ID at my house\" reason.",
+      "paper_action": "Oral Reprimand with the Class Adviser\nMade the Parents bring the student's ID",
+      "paper_recommend": "Parent Conference"
+    },
+    "counts": {
+      "minor": 1,
+      "major": 0,
+      "serious": 0
+    },
+    "offenses": {
+      "minor": [
+        {
+          "date": "09/14/25",
+          "violation": "Non-wearing of ID",
+          "details": "This student didn't wore ID lately due to \"I forgot my ID at my house\" reason.",
+          "action": "Oral Reprimand with the Class Adviser\nMade the Parents bring the student's ID",
+          "recommendation": "Parent Conference"
+        }
+      ],
+      "major": [],
+      "serious": []
+    }
+  },
+  {
+    "key": "john howard b. casimero|108636130413",
+    "name": "John Howard B. Casimero",
+    "grade": "12-Babbage",
+    "gender": "Male",
+    "lrn": "108636130413",
+    "parent": "09857346658",
+    "guardian": "Maribel C. Barcelona",
+    "address": "Mangilag Sur, Candelaria, Quezon",
+    "adviser": "Sir Vicente F. Porto",
+    "anecdotal": {
+      "paper_sy": "2025-2026",
+      "paper_date": "11/14/25",
+      "paper_time": "12:59 PM",
+      "paper_location": "",
+      "paper_minor": false,
+      "paper_major": true,
+      "paper_serious": false,
+      "paper_violation": "Smoking",
+      "paper_details": "This student was caught vaping at the 4th floor, inside the Boy's Restroom at exactly 11:10 AM.",
+      "paper_action": "2 Days of suspension\nConference with the parents/guardian, Prefect of Discipline, guidance councilor",
+      "paper_recommend": "Monitor the student"
+    },
+    "counts": {
+      "minor": 0,
+      "major": 1,
+      "serious": 0
+    },
+    "offenses": {
+      "minor": [],
+      "major": [
+        {
+          "date": "11/14/25",
+          "violation": "Smoking",
+          "details": "This student was caught vaping at the 4th floor, inside the Boy's Restroom at exactly 11:10 AM.",
+          "action": "2 Days of suspension\nConference with the parents/guardian, Prefect of Discipline, guidance councilor",
+          "recommendation": "Monitor the student"
+        }
+      ],
+      "serious": []
+    }
+  },
+  {
+    "key": "rayver cholo chumacera|108635140157",
+    "name": "Rayver Cholo Chumacera",
+    "grade": "12-Babbage",
+    "gender": "Male",
+    "lrn": "108635140157",
+    "parent": "09764465832",
+    "guardian": "Chona L. Chumacera",
+    "address": "Lagalag, Tiaong, Quezon",
+    "adviser": "Sir Vicente F. Porto",
+    "anecdotal": {
+      "paper_sy": "2025-2026",
+      "paper_date": "10/19/25",
+      "paper_time": "3:34 PM",
+      "paper_location": "",
+      "paper_minor": false,
+      "paper_major": true,
+      "paper_serious": false,
+      "paper_violation": "Cheating and Dishonesty",
+      "paper_details": "This student was caught cheating in the middle of examination and every time the teacher provides an activity or quiz, but the witnesses were too afraid on him. However, someone finally had the courage to tell the adviser his kind of action.",
+      "paper_action": "Conference with the Parents/Guardian, Prefect of Discipline, Guidance Councilor, Class adviser\n2 Days of Suspension",
+      "paper_recommend": "Monitor this student"
+    },
+    "counts": {
+      "minor": 0,
+      "major": 1,
+      "serious": 0
+    },
+    "offenses": {
+      "minor": [],
+      "major": [
+        {
+          "date": "10/19/25",
+          "violation": "Cheating and Dishonesty",
+          "details": "This student was caught cheating in the middle of examination and every time the teacher provides an activity or quiz, but the witnesses were too afraid on him. However, someone finally had the courage to tell the adviser his kind of action.",
+          "action": "Conference with the Parents/Guardian, Prefect of Discipline, Guidance Councilor, Class adviser\n2 Days of Suspension",
+          "recommendation": "Monitor this student"
+        }
+      ],
+      "serious": []
+    }
+  },
+  {
+    "key": "cdcdc|dcdc",
+    "name": "cdcdc",
+    "grade": "cdcdc",
+    "gender": "Male",
+    "lrn": "dcdc",
+    "parent": "cc",
+    "guardian": "c",
+    "address": "c",
+    "adviser": "c",
+    "anecdotal": {
+      "paper_sy": "sccsscs",
+      "paper_date": "scscscsc",
+      "paper_time": "scscsc",
+      "paper_location": "TWA-SHS",
+      "paper_minor": false,
+      "paper_major": true,
+      "paper_serious": false,
+      "paper_violation": "scscsc",
+      "paper_details": "cscsc",
+      "paper_action": "cdc",
+      "paper_recommend": "c"
+    },
+    "counts": {
+      "minor": 0,
+      "major": 1,
+      "serious": 0
+    },
+    "offenses": {
+      "minor": [],
+      "major": [
+        {
+          "date": "scscscsc",
+          "violation": "scscsc",
+          "details": "cscsc",
+          "action": "cdc",
+          "recommendation": "c"
+        }
+      ],
+      "serious": []
+    }
+  }
+]

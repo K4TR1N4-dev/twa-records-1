@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DIGITAL ANECDOTAL RECORDS - TWA</title>
+    <link rel="icon" type="image/jpeg" href="TheTwa.jpg" />
+    <link rel="stylesheet" href="styles/styles.css" />
+    <!-- html2canvas for PNG export -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <div class="header-top">
+          <div class="brand">
+            <div class="logo">
+              <img
+                src="TheTwa.jpg"
+                alt="TWA Logo"
+                style="
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover;
+                  border-radius: 8px;
+                "
+              />
+            </div>
+            <div class="school">
+              <div class="name">TAYABAS WESTERN ACADEMY</div>
+              <div class="small">Founded 1928 | Candelaria, Quezon</div>
+            </div>
+          </div>
+        </div>
+        <div class="header-title"><h1>Digital Anecdotal Records</h1></div>
+      </header>
+
+      <div class="search-row">
+        <div class="searchbar">
+          <input id="searchInput" placeholder="Search student name..." />
+        </div>
+        <!-- auth controls removed per request -->
+        <button class="btn" id="openAdd">Add new record</button>
+      </div>
+
+      <div class="results" id="results"></div>
+    </div>
+
+    <!-- Modal-like area for form (keeps on-page for html2canvas) -->
+    <div
+      id="modal"
+      style="
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      "
+    >
+      <div class="paper-modal" style="background: transparent; margin: auto">
+        <div class="paper" id="paper">
+          <div class="paper-header">
+            <div
+              style="
+                width: 72px;
+                height: 72px;
+                border-radius: 6px;
+                overflow: hidden;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              "
+            >
+              <img
+                src="TheTwa.jpg"
+                alt="TWA Logo"
+                style="width: 100%; height: 100%; object-fit: cover"
+              />
+            </div>
+            <div style="flex: 1; text-align: left">
+              <div style="font-weight: 800; font-size: 20px">
+                TAYABAS WESTERN ACADEMY
+              </div>
+              <div class="small">Founded 1928 | Candelaria, Quezon</div>
+            </div>
+          </div>
+
+          <div
+            style="margin-top: 48px; margin-bottom: 16px; text-align: center"
+          >
+            <div
+              style="
+                font-weight: 900;
+                font-size: 24px;
+                text-transform: uppercase;
+              "
+            >
+              Individual Student's Anecdotal Record
+            </div>
+            <div style="margin-top: 12px">
+              S. Y.:
+              <input
+                id="paper_sy"
+                placeholder="School Year"
+                style="width: 200px"
+              />
+            </div>
+          </div>
+
+          <div style="margin-top: 28px">
+            <div class="inline">
+              <div style="flex: 1">
+                DATE: <input id="paper_date" placeholder="mm/d/yyyy" />
+              </div>
+              <div style="flex: 1">
+                TIME: <input id="paper_time" placeholder="00:00" />
+              </div>
+              <div style="flex: 1">
+                LOCATION:
+                <input
+                  id="paper_location"
+                  placeholder="TWA-SHS"
+                  value="TWA-SHS"
+                />
+              </div>
+            </div>
+
+            <div style="margin-top: 32px; margin-bottom: 18px">
+              <div
+                style="
+                  display: flex;
+                  align-items: flex-start;
+                  justify-content: space-between;
+                  gap: 20px;
+                "
+              >
+                <div>
+                  <div
+                    style="
+                      font-weight: 800;
+                      text-transform: uppercase;
+                      margin-bottom: 12px;
+                    "
+                  >
+                    TYPE OF PROBLEM
+                  </div>
+                  <div style="display: flex; align-items: center; gap: 12px">
+                    <label
+                      ><input type="checkbox" id="paper_minor" /> Minor</label
+                    >
+                    <label
+                      ><input type="checkbox" id="paper_major" /> Major</label
+                    >
+                    <label
+                      ><input type="checkbox" id="paper_serious" />
+                      Serious</label
+                    >
+                  </div>
+                </div>
+                <div style="flex: 1; text-align: left">
+                  <div
+                    style="
+                      font-weight: 800;
+                      text-transform: uppercase;
+                      margin-bottom: 8px;
+                    "
+                  >
+                    VIOLATION
+                    <span style="text-transform: none">(please specify:)</span>
+                  </div>
+                  <input
+                    id="paper_violation"
+                    placeholder="e.g. Bullying"
+                    style="
+                      width: 100%;
+                      border: 0;
+                      border-bottom: 1px solid #888;
+                      padding: 8px 0;
+                    "
+                  />
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 28px; margin-bottom: 12px">
+              <div
+                style="
+                  font-weight: 800;
+                  text-transform: uppercase;
+                  margin-bottom: 8px;
+                "
+              >
+                DETAILS OF OCCURRENCE
+              </div>
+              <textarea
+                id="paper_details"
+                placeholder="Describe occurrence"
+                style="
+                  width: 100%;
+                  border: 0;
+                  border-bottom: 1px solid #888;
+                  padding: 8px;
+                  font-family: Garamond, serif;
+                "
+              ></textarea>
+            </div>
+
+            <div style="margin-top: 28px; margin-bottom: 12px">
+              <div
+                style="
+                  font-weight: 800;
+                  text-transform: uppercase;
+                  margin-bottom: 8px;
+                "
+              >
+                ACTION TAKEN
+              </div>
+              <textarea
+                id="paper_action"
+                placeholder=" e.g. Counseled"
+                style="
+                  width: 100%;
+                  border: 0;
+                  border-bottom: 1px solid #888;
+                  padding: 8px;
+                  font-family: Garamond, serif;
+                "
+              ></textarea>
+            </div>
+
+            <div style="margin-top: 28px; margin-bottom: 18px">
+              <div
+                style="
+                  font-weight: 800;
+                  text-transform: uppercase;
+                  margin-bottom: 8px;
+                "
+              >
+                RECOMMENDATION/S
+              </div>
+              <textarea
+                id="paper_recommend"
+                placeholder=" e.g. Parent conference"
+                style="
+                  width: 100%;
+                  border: 0;
+                  border-bottom: 1px solid #888;
+                  padding: 8px;
+                  font-family: Garamond, serif;
+                "
+              ></textarea>
+            </div>
+
+            <div style="margin-top: 48px; margin-bottom: 12px">
+              <div style="display: flex; gap: 40px; justify-content: center">
+                <div style="flex: 1; text-align: center">
+                  <input
+                    type="text"
+                    placeholder="Name"
+                    style="
+                      width: 100%;
+                      border: 0;
+                      border-bottom: 1px solid #888;
+                      padding: 8px 0;
+                      margin-bottom: 6px;
+                      font-family: Garamond, serif;
+                      text-align: center;
+                    "
+                  />
+                  <div style="font-size: 12px">
+                    Student's Signature Over Printed Name/Date
+                  </div>
+                </div>
+                <div style="flex: 1; text-align: center">
+                  <input
+                    type="text"
+                    placeholder="Name"
+                    style="
+                      width: 100%;
+                      border: 0;
+                      border-bottom: 1px solid #888;
+                      padding: 8px 0;
+                      margin-bottom: 6px;
+                      font-family: Garamond, serif;
+                      text-align: center;
+                    "
+                  />
+                  <div style="font-size: 12px">
+                    Parent's Signature Over Printed Name/Date
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div style="margin-top: 32px">
+              <div style="display: flex; gap: 40px; justify-content: center">
+                <div style="flex: 1; text-align: center">
+                  <input
+                    type="text"
+                    placeholder="Name"
+                    style="
+                      width: 100%;
+                      border: 0;
+                      border-bottom: 1px solid #888;
+                      padding: 8px 0;
+                      margin-bottom: 6px;
+                      font-family: Garamond, serif;
+                      text-align: center;
+                    "
+                  />
+                  <div style="font-size: 12px">Class Adviser</div>
+                </div>
+                <div style="flex: 1; text-align: center">
+                  <input
+                    type="text"
+                    placeholder="Name"
+                    style="
+                      width: 100%;
+                      border: 0;
+                      border-bottom: 1px solid #888;
+                      padding: 8px 0;
+                      margin-bottom: 6px;
+                      font-family: Garamond, serif;
+                      text-align: center;
+                    "
+                  />
+                  <div style="font-size: 12px">Prefect Of Discipline</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          style="
+            margin-top: 12px;
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 8px;
+          "
+        >
+          <button class="btn" id="downloadPNG">Save Form</button>
+          <button class="btn" id="closeModal">Close</button>
+        </div>
+
+        <!-- personal info (not part of the PNG export) -->
+        <div style="background: transparent; padding: 12px; margin-top: 8px">
+          <div style="font-weight: 800; margin-bottom: 8px">
+            Personal Information
+          </div>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
+            <input id="pi_name" placeholder="Name" />
+            <input id="pi_grade" placeholder="Grade and Section" />
+            <select id="pi_gender">
+              <option value="">Gender</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Other</option>
+            </select>
+            <input id="pi_lrn" placeholder="LRN" />
+            <input id="pi_parent" placeholder="Parent/guardian's number" />
+            <input id="pi_guardian" placeholder="Guardian Name" />
+            <input id="pi_address" placeholder="Address" />
+            <input id="pi_adviser" placeholder="Adviser" />
+          </div>
+
+          <div
+            style="
+              display: flex;
+              justify-content: flex-end;
+              gap: 8px;
+              margin-top: 10px;
+            "
+          >
+            <button class="btn" id="saveRecord" disabled>Save record</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      // Modal controls
+      const modal = document.getElementById("modal");
+      const openAdd = document.getElementById("openAdd");
+      const closeModal = document.getElementById("closeModal");
+
+      // Auth removed — modal opens directly
+      openAdd.addEventListener("click", () => {
+        modal.style.display = "flex";
+      });
+
+      closeModal.addEventListener("click", () => {
+        modal.style.display = "none";
+        resetFormSaved();
+      });
+
+      // Auth removed — no initialization required
+
+      // Elements for paper and form
+      const paper = document.getElementById("paper");
+      const downloadPNG = document.getElementById("downloadPNG");
+      const saveRecordBtn = document.getElementById("saveRecord");
+
+      const paperFields = [
+        "paper_sy",
+        "paper_date",
+        "paper_time",
+        "paper_location",
+        "paper_minor",
+        "paper_major",
+        "paper_serious",
+        "paper_violation",
+        "paper_details",
+        "paper_action",
+        "paper_recommend",
+      ];
+      function getPaperData() {
+        const data = {};
+        paperFields.forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (el.type === "checkbox") data[id] = el.checked;
+          else data[id] = el.value;
+        });
+        return data;
+      }
+
+      // Save form to PNG using html2canvas
+      let formSaved = false;
+
+      // Helpers: render textarea content as bullet list and restore
+      const _tempReplacements = [];
+      function textareaToBulletList(id) {
+        const ta = document.getElementById(id);
+        if (!ta) return null;
+        const parent = ta.parentNode;
+        const value = ta.value || "";
+        const lines = value
+          .split(/\r?\n/)
+          .map((l) => l.trim())
+          .filter((l) => l.length > 0);
+        const div = document.createElement("div");
+        div.className = "paper-bullets";
+        if (lines.length === 0) {
+          div.innerHTML = '<div class="muted">(no entry)</div>';
+        } else {
+          const ul = document.createElement("ul");
+          lines.forEach((ln) => {
+            const li = document.createElement("li");
+            li.textContent = ln;
+            ul.appendChild(li);
+          });
+          div.appendChild(ul);
+        }
+        // insert replacement and hide textarea
+        parent.insertBefore(div, ta);
+        ta.style.display = "none";
+        _tempReplacements.push({ ta, div });
+        return div;
+      }
+
+      function restoreTextareas() {
+        while (_tempReplacements.length) {
+          const { ta, div } = _tempReplacements.pop();
+          if (div && div.parentNode) div.parentNode.removeChild(div);
+          if (ta) ta.style.display = "";
+        }
+      }
+
+      // When the page is opened via file:// external images may taint the canvas.
+      // This helper converts local img src attributes to data URIs and removes the body background.
+      // It returns an object with a `restore()` method to revert changes.
+      function prepareExportForFileProtocol() {
+        if (location.protocol !== "file:") return { restore: () => {} };
+
+        const prevBodyBg = document.body.style.background;
+        const prevBodyBgImage = document.body.style.backgroundImage;
+        document.body.style.background = "#ffffff";
+        document.body.style.backgroundImage = "none";
+
+        const imgs = Array.from(paper.querySelectorAll("img"));
+        const prevSrcs = [];
+        imgs.forEach((img) => {
+          try {
+            const src = img.getAttribute("src");
+            if (src && !src.startsWith("data:") && !src.startsWith("http")) {
+              prevSrcs.push({ img, src });
+              // Load the local file and convert to data URI
+              const xhr = new XMLHttpRequest();
+              xhr.responseType = "blob";
+              xhr.onload = function () {
+                const reader = new FileReader();
+                reader.onloadend = function () {
+                  img.setAttribute("src", reader.result);
+                };
+                reader.readAsDataURL(xhr.response);
+              };
+              xhr.onerror = function () {
+                console.warn("Failed to load image for export: " + src);
+              };
+              xhr.open("GET", src);
+              xhr.send();
+            }
+          } catch (e) {
+            console.warn("Error preparing image for export:", e);
+          }
+        });
+
+        return {
+          restore() {
+            document.body.style.background = prevBodyBg;
+            document.body.style.backgroundImage = prevBodyBgImage;
+            prevSrcs.forEach(({ img, src }) => {
+              img.setAttribute("src", src);
+            });
+          },
+        };
+      }
+
+      downloadPNG.addEventListener("click", async () => {
+        // validate required
+        const d = getPaperData();
+        if (
+          !d.paper_sy ||
+          !d.paper_date ||
+          !d.paper_time ||
+          !d.paper_violation ||
+          !d.paper_details
+        ) {
+          alert(
+            "Please fill S.Y., DATE, TIME, Violation and Details before saving the form."
+          );
+          return;
+        }
+
+        // Prepare to neutralize local images/background if opened via file://
+        const __exportPrep = prepareExportForFileProtocol();
+
+        // Wait for image data URIs to be set (async conversion)
+        await new Promise((r) => setTimeout(r, 200));
+
+        // Replace action and recommendation textareas with bullet lists for export
+        textareaToBulletList("paper_action");
+        textareaToBulletList("paper_recommend");
+
+        try {
+          // Small delay to ensure DOM is ready
+          await new Promise((r) => setTimeout(r, 100));
+
+          const canvas = await html2canvas(paper, {
+            scale: 2,
+            useCORS: true,
+            backgroundColor: "#ffffff",
+            logging: true,
+          });
+
+          console.log("Canvas created, generating blob...");
+
+          const blob = await new Promise((resolve, reject) => {
+            canvas.toBlob(
+              function (blob) {
+                if (blob) {
+                  console.log("Blob generated successfully");
+                  resolve(blob);
+                } else {
+                  console.error("toBlob returned null");
+                  reject(new Error("Failed to generate blob"));
+                }
+              },
+              "image/png",
+              0.95
+            );
+          });
+
+          console.log("Downloading file...");
+          const a = document.createElement("a");
+          a.download =
+            (document.getElementById("pi_name").value.trim() || "anecdotal") +
+            "-anecdotal.png";
+          a.href = URL.createObjectURL(blob);
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          URL.revokeObjectURL(a.href);
+
+          formSaved = true;
+          updateSaveRecordState();
+          alert(
+            'Form exported as PNG to your device. You can now press "Save record" to store the full entry.'
+          );
+        } catch (err) {
+          console.error("Export error details:", err);
+          console.error("Stack:", err.stack);
+          alert(
+            "Error exporting form. Check browser console for details.\n\nError: " +
+              err.message
+          );
+        } finally {
+          // restore any temporary image/background changes (for file:// mode)
+          try {
+            if (
+              typeof __exportPrep !== "undefined" &&
+              __exportPrep &&
+              __exportPrep.restore
+            ) {
+              __exportPrep.restore();
+            }
+          } catch (e) {
+            console.error("Error restoring export prep:", e);
+          }
+          // restore original textareas so the UI remains editable
+          restoreTextareas();
+        }
+      });
+
+      function updateSaveRecordState() {
+        const personalFilled =
+          document.getElementById("pi_name").value.trim() &&
+          document.getElementById("pi_grade").value.trim() &&
+          document.getElementById("pi_gender").value &&
+          document.getElementById("pi_lrn").value.trim() &&
+          document.getElementById("pi_parent").value.trim() &&
+          document.getElementById("pi_guardian").value.trim() &&
+          document.getElementById("pi_address").value.trim() &&
+          document.getElementById("pi_adviser").value.trim();
+        saveRecordBtn.disabled = !(formSaved && personalFilled);
+      }
+
+      // wire personal info inputs
+      [
+        "pi_name",
+        "pi_grade",
+        "pi_gender",
+        "pi_lrn",
+        "pi_parent",
+        "pi_guardian",
+        "pi_address",
+        "pi_adviser",
+      ].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.addEventListener("input", updateSaveRecordState);
+      });
+
+      function resetFormSaved() {
+        formSaved = false;
+        updateSaveRecordState();
+      }
+
+      // Save record to DATABASE
+      saveRecordBtn.addEventListener("click", async () => {
+        if (!formSaved) {
+          alert("Please export the form first.");
+          return;
+        }
+        // collect personal + paper
+        const personal = {
+          name: document.getElementById("pi_name").value.trim(),
+          grade: document.getElementById("pi_grade").value.trim(),
+          gender: document.getElementById("pi_gender").value,
+          lrn: document.getElementById("pi_lrn").value.trim(),
+          parent: document.getElementById("pi_parent").value.trim(),
+          guardian: document.getElementById("pi_guardian").value.trim(),
+          address: document.getElementById("pi_address").value.trim(),
+          adviser: document.getElementById("pi_adviser").value.trim(),
+        };
+        // simple key
+        const key = (personal.name + "|" + personal.lrn).toLowerCase();
+        const data = getPaperData();
+        const record = {
+          key,
+          name: personal.name,
+          grade: personal.grade,
+          gender: personal.gender,
+          lrn: personal.lrn,
+          parent: personal.parent,
+          guardian: personal.guardian,
+          address: personal.address,
+          adviser: personal.adviser,
+          anecdotal: data,
+          counts: {
+            minor: data.paper_minor ? 1 : 0,
+            major: data.paper_major ? 1 : 0,
+            serious: data.paper_serious ? 1 : 0,
+          },
+          offenses: {
+            minor: data.paper_minor
+              ? [
+                  {
+                    date: data.paper_date,
+                    violation: data.paper_violation,
+                    details: data.paper_details,
+                    action: data.paper_action,
+                    recommendation: data.paper_recommend,
+                  },
+                ]
+              : [],
+            major: data.paper_major
+              ? [
+                  {
+                    date: data.paper_date,
+                    violation: data.paper_violation,
+                    details: data.paper_details,
+                    action: data.paper_action,
+                    recommendation: data.paper_recommend,
+                  },
+                ]
+              : [],
+            serious: data.paper_serious
+              ? [
+                  {
+                    date: data.paper_date,
+                    violation: data.paper_violation,
+                    details: data.paper_details,
+                    action: data.paper_action,
+                    recommendation: data.paper_recommend,
+                  },
+                ]
+              : [],
+          },
+        };
+
+        try {
+          const headers = { "Content-Type": "application/json" };
+          const response = await fetch("http://localhost:3000/api/students", {
+            method: "POST",
+            headers,
+            body: JSON.stringify(record),
+          });
+
+          if (response.ok) {
+            alert(
+              "Record saved to database. It will appear in search results."
+            );
+            modal.style.display = "none";
+            resetAllInputs();
+            renderResults();
+          } else {
+            alert("Error saving record. Please try again.");
+          }
+        } catch (error) {
+          alert(
+            "Error connecting to server. Make sure the server is running on http://localhost:3000"
+          );
+          console.error("Error:", error);
+        }
+      });
+
+      function resetAllInputs() {
+        paperFields.forEach((id) => {
+          const el = document.getElementById(id);
+          if (!el) return;
+          if (el.type === "checkbox") el.checked = false;
+          else el.value = "";
+        });
+        [
+          "pi_name",
+          "pi_grade",
+          "pi_gender",
+          "pi_lrn",
+          "pi_parent",
+          "pi_guardian",
+          "pi_address",
+          "pi_adviser",
+        ].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.value = "";
+        });
+        formSaved = false;
+        updateSaveRecordState();
+      }
+
+      // Search and render
+      const searchInput = document.getElementById("searchInput");
+      const results = document.getElementById("results");
+      searchInput.addEventListener("input", renderResults);
+
+      async function renderResults() {
+        const q = searchInput.value.trim().toLowerCase();
+        results.innerHTML = "";
+
+        try {
+          let students;
+          if (q === "") {
+            // show latest records when search is empty
+            const resp = await fetch("http://localhost:3000/api/students");
+            students = await resp.json();
+            students = students.slice().reverse();
+          } else {
+            const response = await fetch(
+              `http://localhost:3000/api/students/search/${encodeURIComponent(
+                q
+              )}`
+            );
+            students = await response.json();
+          }
+
+          // If there are no students found, show a message only for searches;
+          // when the search box is empty we want to display the latest records
+          // (handled above). If DB is empty and search is empty, keep results blank.
+          if (!students || students.length === 0) {
+            if (q === "") {
+              results.innerHTML = "";
+            } else {
+              results.innerHTML =
+                '<div class="muted">No student record found.</div>';
+            }
+            return;
+          }
+
+          students.forEach((s) => {
+            const card = document.createElement("div");
+            card.className = "card";
+            const info = document.createElement("div");
+            info.className = "info";
+            info.innerHTML = `<div style="font-size:18px;font-weight:700">${escapeHtml(
+              s.name || ""
+            )}</div><div class="muted">${escapeHtml(
+              s.grade || ""
+            )} • ${escapeHtml(s.gender || "")} • LRN: ${escapeHtml(
+              s.lrn || ""
+            )}</div><div class="muted">Parent's Phone Number: ${escapeHtml(
+              s.parent || ""
+            )} • Guardian: ${escapeHtml(
+              s.guardian || ""
+            )} • Adviser: ${escapeHtml(
+              s.adviser || ""
+            )}</div><div class="muted">Address: ${escapeHtml(
+              s.address || ""
+            )}</div>`;
+            card.appendChild(info);
+
+            const row = document.createElement("div");
+            row.style.display = "flex";
+            row.style.justifyContent = "space-between";
+            row.style.alignItems = "center";
+            const types = document.createElement("div");
+            types.className = "type-buttons";
+            ["minor", "major", "serious"].forEach((t) => {
+              const btn = document.createElement("button");
+              btn.className = "type-btn";
+              btn.textContent =
+                t.charAt(0).toUpperCase() +
+                t.slice(1) +
+                ": " +
+                (s.counts[t] || 0);
+              btn.dataset.type = t;
+              btn.dataset.count = s.counts[t] || 0;
+              btn.addEventListener("click", () => {
+                if ((s.counts[t] || 0) === 0) {
+                  alert("No recorded " + t + " offenses for this student.");
+                  return;
+                }
+                // Check if details are already shown
+                const existingDet = card.querySelector(
+                  `[data-violation-type="${t}"]`
+                );
+                if (existingDet) {
+                  // Remove if already shown (toggle close)
+                  existingDet.remove();
+                  return;
+                }
+                const offArr = s.offenses[t] || [];
+                const content = offArr
+                  .map((o) => {
+                    const dateText =
+                      o.date || (s.anecdotal && s.anecdotal.paper_date) || "";
+                    return `<div style="margin-bottom:8px"><div class="muted">Date: ${escapeHtml(
+                      dateText
+                    )}</div><em>${escapeHtml(
+                      o.violation
+                    )}</em><div class="muted">Details: ${escapeHtml(
+                      o.details
+                    )}</div><div class="muted">Action: ${escapeHtml(
+                      o.action
+                    )}</div><div class="muted">Recommendation: ${escapeHtml(
+                      o.recommendation
+                    )}</div></div>`;
+                  })
+                  .join("");
+                // show modal-like detail
+                const det = document.createElement("div");
+                det.className = "card";
+                det.setAttribute("data-violation-type", t);
+                det.innerHTML = `<strong>Specific Violation(s) (${offArr.length})</strong>${content}`;
+                // show below
+                card.appendChild(det);
+              });
+              types.appendChild(btn);
+            });
+            row.appendChild(types);
+
+            const actions = document.createElement("div");
+            const del = document.createElement("button");
+            del.className = "btn trash";
+            del.textContent = "Delete";
+            del.addEventListener("click", async () => {
+              if (!confirm("Are you sure you wanted to delete this?")) return;
+              try {
+                const response = await fetch(
+                  `http://localhost:3000/api/students/${encodeURIComponent(
+                    s.key
+                  )}`,
+                  {
+                    method: "DELETE",
+                  }
+                );
+                if (response.ok) {
+                  renderResults();
+                } else {
+                  alert("Error deleting record.");
+                }
+              } catch (error) {
+                alert("Error connecting to server.");
+                console.error("Error:", error);
+              }
+            });
+            actions.appendChild(del);
+            row.appendChild(actions);
+            card.appendChild(row);
+            results.appendChild(card);
+          });
+        } catch (error) {
+          results.innerHTML = '<div class="muted">No Students found.</div>';
+          console.error("Error:", error);
+        }
+      }
+
+      function escapeHtml(s) {
+        return (s + "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+      }
+
+      // initial render
+      renderResults();
+
+      // Ensure images used in the export have crossOrigin set when served
+      // over HTTP(S), but do NOT set it for file:// (that breaks local loading).
+      document.addEventListener("DOMContentLoaded", () => {
+        try {
+          const imgs = document.querySelectorAll("#paper img, .logo img");
+          imgs.forEach((img) => {
+            if (location.protocol !== "file:") {
+              img.crossOrigin = "anonymous";
+            } else {
+              // remove attribute if present (defensive)
+              try {
+                img.removeAttribute("crossorigin");
+              } catch (e) {}
+            }
+          });
+        } catch (e) {
+          console.warn("Could not set image crossOrigin attributes:", e);
+        }
+      });
+    </script>
+  </body>
+</html>
